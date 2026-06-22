@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNIFFCAT</title>
+<meta name="description" content="SNIFFCAT ($SNIFF) is a community-driven Solana memecoin movement built on transparency, organic growth, and the belief that trust matters more than hype.">
+<meta property="og:title" content="SNIFFCAT | $SNIFF">
+<meta property="og:description" content="A community-driven movement. One sniff at a time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   TOKENS
+============================================================ */
+:root{
+  --void:#0b0614;
+  --void-2:#0f0a1a;
+  --plum:#1c0e2e;
+  --plum-2:#241433;
+  --purple:#8b2fe0;
+  --purple-soft:#a35af0;
+  --purple-dim:rgba(139,47,224,0.25);
+  --magenta:#ff3fa4;
+  --green:#7cfa63;
+  --cream:#f6f1fa;
+  --lavender:#b6a0cc;
+  --lavender-dim:#7a6690;
+  --border:rgba(139,47,224,0.25);
+  --radius:22px;
+  --radius-sm:14px;
+  --ff-display:'Anton', sans-serif;
+  --ff-body:'Plus Jakarta Sans', sans-serif;
+  --ff-mono:'Space Mono', monospace;
+  --glow-purple:0 0 50px rgba(139,47,224,0.35);
+  --glow-magenta:0 0 50px rgba(255,63,164,0.3);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);
+  color:var(--cream);
+  font-family:var(--ff-body);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+::selection{background:var(--purple);color:#fff;}
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding-inline:clamp(20px,5vw,64px);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--ff-mono);
+  font-size:.72rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--green);
+  margin-bottom:18px;
+}
+.eyebrow .num{color:var(--magenta);}
+
+.section{
+  position:relative;
+  padding:clamp(70px,10vw,130px) 0;
+}
+.section-head{
+  max-width:680px;
+  margin-bottom:clamp(36px,6vw,60px);
+}
+.section-title{
+  font-family:var(--ff-display);
+  font-weight:400;
+  font-size:clamp(2rem,4.6vw,3.1rem);
+  line-height:1.08;
+  letter-spacing:.01em;
+  color:var(--cream);
+}
+.section-sub{
+  font-size:clamp(.98rem,1.4vw,1.08rem);
+  color:var(--lavender);
+  margin-top:14px;
+  max-width:560px;
+}
+.grad-text{
+  background:linear-gradient(95deg,var(--magenta),var(--purple-soft) 60%, var(--purple));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* paw icon used everywhere */
+.paw{display:inline-block;width:1em;height:1em;vertical-align:-0.12em;}
+
+/* reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+.reveal-delay-1.in-view{transition-delay:.08s;}
+.reveal-delay-2.in-view{transition-delay:.16s;}
+.reveal-delay-3.in-view{transition-delay:.24s;}
+.reveal-delay-4.in-view{transition-delay:.32s;}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+  *{animation:none !important;}
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 30px;
+  border-radius:999px;
+  font-family:var(--ff-body);
+  font-weight:700;
+  font-size:.95rem;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+  white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(95deg,var(--magenta),var(--purple));
+  color:#fff;
+  box-shadow:0 8px 30px -8px rgba(255,63,164,.55);
+}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 40px -8px rgba(255,63,164,.7);}
+.btn-ghost{
+  background:transparent;
+  border:1.5px solid rgba(182,160,204,.35);
+  color:var(--cream);
+}
+.btn-ghost:hover{border-color:var(--purple-soft);background:rgba(139,47,224,.12);transform:translateY(-3px);}
+.btn-sm{padding:10px 18px;font-size:.82rem;border-radius:999px;}
+
+/* ============================================================
+   NAV
+============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(20px,5vw,56px);
+  backdrop-filter:blur(16px) saturate(140%);
+  background:rgba(11,6,20,.55);
+  border-bottom:1px solid rgba(139,47,224,.16);
+  transition:background .3s ease, padding .3s ease;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:9px;
+  font-family:var(--ff-display);
+  font-size:1.25rem;
+  letter-spacing:.02em;
+}
+.nav-logo .paw{width:22px;height:22px;color:var(--green);}
+.nav-logo span{background:linear-gradient(95deg,var(--cream),var(--purple-soft));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.nav-links{display:flex;align-items:center;gap:30px;}
+.nav-links a{
+  font-size:.88rem;font-weight:600;color:var(--lavender);
+  position:relative;transition:color .25s ease;
+}
+.nav-links a:hover{color:var(--cream);}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-6px;width:0;height:1.5px;
+  background:var(--green);transition:width .3s var(--ease);
+}
+.nav-links a:hover::after{width:100%;}
+.nav-actions{display:flex;align-items:center;gap:14px;}
+.nav-socials{display:flex;gap:10px;}
+.nav-social{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(182,160,204,.25);color:var(--lavender);
+  transition:all .3s var(--ease);
+}
+.nav-social:hover{color:var(--cream);border-color:var(--green);box-shadow:0 0 16px rgba(124,250,99,.35);transform:translateY(-2px);}
+.nav-burger{
+  display:none;width:40px;height:40px;border-radius:10px;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  background:rgba(139,47,224,.12);border:1px solid var(--border);
+}
+.nav-burger span{width:18px;height:2px;background:var(--cream);border-radius:2px;transition:.3s;}
+.nav-mobile{
+  position:fixed;inset:0;top:64px;z-index:99;background:var(--void-2);
+  display:flex;flex-direction:column;gap:0;padding:20px clamp(20px,5vw,56px);
+  transform:translateY(-12px);opacity:0;pointer-events:none;transition:.3s var(--ease);
+  border-top:1px solid var(--border);
+}
+.nav-mobile.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+.nav-mobile a{padding:16px 0;border-bottom:1px solid rgba(182,160,204,.1);font-weight:700;font-size:1.05rem;}
+.nav-mobile .nav-socials{margin-top:18px;}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:140px 20px 90px;
+  overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg .glow{
+  position:absolute;border-radius:50%;filter:blur(10px);
+  mix-blend-mode:screen;
+}
+.glow-purple{width:560px;height:560px;background:radial-gradient(circle,rgba(139,47,224,.45),transparent 70%);top:-180px;left:-160px;}
+.glow-magenta{width:500px;height:500px;background:radial-gradient(circle,rgba(255,63,164,.32),transparent 70%);bottom:-160px;right:-140px;}
+.glow-green{width:380px;height:380px;background:radial-gradient(circle,rgba(124,250,99,.16),transparent 70%);top:30%;right:8%;}
+
+.halftone{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(182,160,204,.5) 1px, transparent 1.4px);
+  background-size:22px 22px;
+  opacity:.06;
+  pointer-events:none;
+}
+.ring-deco{
+  position:absolute;border:1px solid rgba(139,47,224,.35);border-radius:50%;
+  pointer-events:none;
+}
+.ring-1{width:520px;height:520px;top:8%;left:50%;transform:translateX(-50%);}
+.ring-2{width:680px;height:680px;top:2%;left:50%;transform:translateX(-50%);border-color:rgba(255,63,164,.18);}
+
+.hero-content{position:relative;z-index:2;max-width:780px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--ff-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:9px 18px;border-radius:999px;
+  border:1px solid var(--border);background:rgba(139,47,224,.1);
+  color:var(--lavender);margin-bottom:28px;
+}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.hero h1{
+  font-family:var(--ff-display);
+  font-weight:400;
+  font-size:clamp(3.4rem,13vw,7.4rem);
+  line-height:.95;
+  letter-spacing:-.01em;
+  background:linear-gradient(100deg,var(--cream) 10%, var(--purple-soft) 55%, var(--magenta) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 36px rgba(139,47,224,.35));
+}
+.hero-tagline{
+  font-family:var(--ff-mono);
+  font-size:clamp(.78rem,1.6vw,1rem);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--green);
+  margin-top:18px;
+}
+.hero p.sub{
+  font-size:clamp(1rem,1.6vw,1.18rem);
+  color:var(--lavender);
+  max-width:520px;
+  margin:24px auto 0;
+}
+.hero-ctas{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  margin-top:38px;
+}
+.hero-scroll{
+  position:absolute;bottom:96px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;color:var(--lavender-dim);
+  z-index:2;
+}
+.hero-scroll .chev{width:14px;height:14px;border-right:2px solid var(--lavender-dim);border-bottom:2px solid var(--lavender-dim);transform:rotate(45deg);animation:bob 1.8s infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(45deg);}50%{transform:translateY(6px) rotate(45deg);}}
+
+/* floating ambient paws */
+.float-paw{
+  position:absolute;color:var(--purple-soft);opacity:0;pointer-events:none;
+  animation:floatUp linear infinite;
+  z-index:1;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg) scale(.7);opacity:0;}
+  10%{opacity:.35;}
+  85%{opacity:.2;}
+  100%{transform:translateY(-620px) rotate(40deg) scale(1.1);opacity:0;}
+}
+
+/* cursor sniff trail */
+#sniff-trail{
+  position:fixed;top:0;left:0;width:26px;height:26px;
+  pointer-events:none;z-index:60;color:var(--green);
+  opacity:0;transition:opacity .4s ease;
+  filter:drop-shadow(0 0 8px rgba(124,250,99,.7));
+  will-change:transform;
+}
+#sniff-trail.active{opacity:.85;}
+
+/* ============================================================
+   MARQUEE
+============================================================ */
+.marquee-wrap{
+  position:relative;
+  background:var(--plum);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  padding:16px 0;
+}
+.marquee-track{
+  display:flex;width:max-content;
+  animation:scrollLeft 32s linear infinite;
+}
+@keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-track span{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--ff-mono);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--lavender);padding:0 26px;white-space:nowrap;
+}
+.marquee-track span .paw{width:13px;height:13px;color:var(--magenta);}
+
+/* ============================================================
+   CARDS — shared
+============================================================ */
+.card{
+  background:linear-gradient(165deg,var(--plum),var(--plum-2));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:30px;
+  transition:transform .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(139,47,224,.55);box-shadow:0 20px 50px -20px rgba(139,47,224,.45);}
+
+/* ============================================================
+   ABOUT / STORY
+============================================================ */
+.about-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;
+}
+.about-text p{font-size:1.05rem;color:var(--lavender);margin-bottom:18px;max-width:540px;}
+.about-text .pull{
+  font-family:var(--ff-display);font-size:clamp(1.3rem,2.4vw,1.7rem);
+  color:var(--cream);line-height:1.3;margin-top:26px;
+  border-left:3px solid var(--green);padding-left:20px;
+}
+.about-visual{
+  position:relative;aspect-ratio:1/1;border-radius:28px;
+  background:radial-gradient(circle at 30% 30%, rgba(139,47,224,.35), transparent 60%),
+             linear-gradient(160deg,var(--plum),var(--void-2));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.about-visual .ring{position:absolute;border:1px solid rgba(255,63,164,.25);border-radius:50%;}
+.about-visual .ring.r1{width:60%;height:60%;}
+.about-visual .ring.r2{width:80%;height:80%;border-color:rgba(124,250,99,.18);}
+.about-visual .center-paw{width:34%;color:var(--purple-soft);filter:drop-shadow(0 0 30px rgba(139,47,224,.6));animation:spinSlow 18s linear infinite;}
+@keyframes spinSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* ============================================================
+   VISION
+============================================================ */
+.vision-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:40px;
+}
+.vision-card{padding:26px 24px;display:flex;flex-direction:column;gap:14px;}
+.vision-card .vnum{font-family:var(--ff-mono);color:var(--magenta);font-size:.78rem;letter-spacing:.1em;}
+.vision-card p{font-size:1.02rem;font-weight:600;color:var(--cream);}
+.quote-block{
+  text-align:center;padding:clamp(40px,6vw,64px) clamp(20px,5vw,60px);
+  border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(139,47,224,.16),rgba(255,63,164,.1));
+  border:1px solid var(--border);
+}
+.quote-block .q{
+  font-family:var(--ff-display);font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.25;
+}
+.quote-block .q-sub{margin-top:16px;color:var(--lavender);font-size:1rem;}
+
+/* ============================================================
+   VALUES
+============================================================ */
+.values-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.value-card{display:flex;gap:18px;align-items:flex-start;}
+.value-icon{
+  flex:none;width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(139,47,224,.16);color:var(--green);
+  border:1px solid var(--border);
+}
+.value-card h3{font-family:var(--ff-display);font-size:1.25rem;margin-bottom:8px;color:var(--cream);}
+.value-card p{color:var(--lavender);font-size:.96rem;}
+
+/* ============================================================
+   MOVEMENT + NINE LIVES
+============================================================ */
+.movement-grid{display:grid;grid-template-columns:1fr .95fr;gap:50px;align-items:stretch;}
+.movement-text p{font-size:1.05rem;color:var(--lavender);margin-bottom:16px;max-width:480px;}
+.nine-card{
+  position:relative;overflow:hidden;
+  padding:38px 34px;
+  border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(255,63,164,.14),rgba(139,47,224,.18));
+  border:1px solid rgba(255,63,164,.3);
+}
+.nine-card .bgnum{
+  position:absolute;right:-10px;bottom:-40px;
+  font-family:var(--ff-display);font-size:13rem;line-height:1;
+  color:rgba(255,255,255,.04);
+  pointer-events:none;
+}
+.nine-card .tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--magenta);margin-bottom:16px;
+}
+.nine-card h3{font-family:var(--ff-display);font-size:clamp(1.5rem,2.6vw,1.9rem);margin-bottom:14px;}
+.nine-card p{color:var(--lavender);font-size:.98rem;position:relative;z-index:2;}
+
+/* ============================================================
+   COMMUNITY ACTIVITIES
+============================================================ */
+.activity-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:46px;}
+.activity-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;
+  background:var(--plum);border:1px solid var(--border);
+  font-weight:700;font-size:.92rem;
+  transition:all .35s var(--ease);
+}
+.activity-chip:hover{border-color:var(--green);box-shadow:0 0 24px rgba(124,250,99,.18);transform:translateY(-3px);}
+.activity-chip .paw{width:16px;height:16px;color:var(--green);}
+.collab-block{
+  display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:flex-start;
+  padding:30px;border-radius:var(--radius);
+  background:var(--plum);border:1px solid var(--border);
+}
+.collab-block .ic{
+  width:50px;height:50px;border-radius:14px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(124,250,99,.12);color:var(--green);
+  border:1px solid rgba(124,250,99,.25);
+}
+.collab-block h3{font-family:var(--ff-display);font-size:1.3rem;margin-bottom:8px;}
+.collab-block p{color:var(--lavender);font-size:.98rem;max-width:560px;}
+
+/* ============================================================
+   TOKENOMICS
+============================================================ */
+.tokenomics-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+.principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.principle-item{
+  padding:20px;border-radius:var(--radius-sm);
+  background:var(--plum);border:1px solid var(--border);
+  font-weight:700;font-size:.96rem;display:flex;gap:10px;align-items:flex-start;
+}
+.principle-item .paw{width:16px;height:16px;color:var(--magenta);margin-top:3px;flex:none;}
+.tokenomics-note{color:var(--lavender);font-size:.95rem;line-height:1.7;}
+
+.terminal{
+  border-radius:var(--radius);
+  background:#08040f;
+  border:1px solid var(--border);
+  overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.6);
+}
+.terminal-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;background:#120a1f;border-bottom:1px solid var(--border);
+}
+.terminal-bar .dot{width:10px;height:10px;border-radius:50%;}
+.terminal-bar .dot:nth-child(1){background:#ff5f57;}
+.terminal-bar .dot:nth-child(2){background:#febc2e;}
+.terminal-bar .dot:nth-child(3){background:#28c840;}
+.terminal-bar .tname{margin-left:10px;font-family:var(--ff-mono);font-size:.74rem;color:var(--lavender-dim);}
+.terminal-body{padding:26px 24px;font-family:var(--ff-mono);font-size:.92rem;line-height:2;}
+.terminal-body .ln{color:var(--lavender);}
+.terminal-body .key{color:var(--green);}
+.terminal-body .val{color:var(--cream);}
+.terminal-body .muted{color:var(--lavender-dim);}
+.cursor-blink{display:inline-block;width:8px;height:1.1em;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0;}}
+.terminal-links{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+
+/* ============================================================
+   MARKETING
+============================================================ */
+.marketing-statement{
+  font-family:var(--ff-display);
+  font-size:clamp(1.9rem,5vw,3.2rem);
+  line-height:1.18;text-align:center;
+  max-width:780px;margin:0 auto 40px;
+}
+.marketing-statement .l2{color:var(--lavender-dim);}
+.priority-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:50px;}
+.priority-chip{
+  font-family:var(--ff-mono);font-size:.82rem;letter-spacing:.04em;
+  padding:10px 18px;border-radius:999px;
+  border:1px solid var(--border);color:var(--lavender);
+}
+.marketing-close{
+  text-align:center;font-family:var(--ff-display);
+  font-size:clamp(1.4rem,3.2vw,2.1rem);line-height:1.3;
+}
+
+/* ============================================================
+   ROADMAP
+============================================================ */
+.roadmap-track{position:relative;padding-left:46px;}
+.roadmap-track::before{
+  content:'';position:absolute;left:13px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(to bottom, var(--purple), var(--magenta), var(--green));
+  opacity:.4;
+}
+.phase{position:relative;margin-bottom:54px;}
+.phase:last-child{margin-bottom:0;}
+.phase-node{
+  position:absolute;left:-46px;top:0;width:28px;height:28px;border-radius:50%;
+  background:var(--void);border:2px solid var(--purple-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-mono);font-size:.7rem;color:var(--cream);
+  box-shadow:0 0 18px rgba(139,47,224,.5);
+}
+.paw-trail{position:absolute;left:-39px;top:34px;display:flex;flex-direction:column;gap:10px;}
+.paw-trail .paw{width:13px;height:13px;color:var(--lavender-dim);opacity:.5;}
+.paw-trail .paw:nth-child(odd){transform:translateX(6px) rotate(8deg);}
+.paw-trail .paw:nth-child(even){transform:translateX(-2px) rotate(-6deg);}
+.phase-card{padding:28px 28px;}
+.phase-card .ph-label{
+  font-family:var(--ff-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--magenta);margin-bottom:6px;
+}
+.phase-card h3{font-family:var(--ff-display);font-size:clamp(1.3rem,2.4vw,1.6rem);margin-bottom:16px;}
+.phase-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;}
+.phase-list li{display:flex;gap:10px;align-items:flex-start;color:var(--lavender);font-size:.94rem;}
+.phase-list li .paw{width:13px;height:13px;color:var(--green);margin-top:4px;flex:none;}
+
+/* ============================================================
+   FINAL WORDS
+============================================================ */
+.final-section{text-align:center;position:relative;}
+.final-section .glow-bg{
+  position:absolute;inset:0;z-index:0;
+  background:radial-gradient(circle at 50% 30%, rgba(139,47,224,.25), transparent 60%);
+}
+.final-inner{position:relative;z-index:1;max-width:680px;margin:0 auto;}
+.final-headline{
+  font-family:var(--ff-display);font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.2;
+}
+.final-headline .dim{color:var(--lavender-dim);}
+.final-body{color:var(--lavender);font-size:1.05rem;margin:22px 0;}
+.final-triplet{margin:26px 0;}
+.final-triplet p{font-weight:800;color:var(--cream);margin-bottom:6px;}
+.final-stamp{
+  font-family:var(--ff-display);font-size:clamp(1.3rem,3vw,1.9rem);
+  margin:30px 0 36px;
+}
+.final-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+/* ============================================================
+   FAQ
+============================================================ */
+.faq-list{max-width:760px;}
+.faq-item{
+  border-bottom:1px solid rgba(182,160,204,.16);
+}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:22px 4px;text-align:left;font-weight:700;font-size:1.02rem;color:var(--cream);
+}
+.faq-q .ic{
+  width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);border-radius:50%;color:var(--green);
+  transition:transform .35s var(--ease);
+}
+.faq-item.open .faq-q .ic{transform:rotate(45deg);}
+.faq-a{display:grid;grid-template-rows:minmax(0,0fr);overflow:hidden;transition:grid-template-rows .4s var(--ease);}
+.faq-item.open .faq-a{grid-template-rows:minmax(0,1fr);}
+.faq-a-inner{min-height:0;overflow:hidden;padding-bottom:22px;color:var(--lavender);font-size:.96rem;max-width:640px;}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer{
+  border-top:1px solid var(--border);
+  background:var(--void-2);
+  padding:64px 0 30px;
+}
+.footer-top{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;margin-bottom:50px;
+}
+.footer-logo{display:flex;align-items:center;gap:9px;font-family:var(--ff-display);font-size:1.3rem;margin-bottom:14px;}
+.footer-logo .paw{width:22px;height:22px;color:var(--green);}
+.footer-logo span{background:linear-gradient(95deg,var(--cream),var(--purple-soft));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.footer p.tag{color:var(--lavender);font-size:.92rem;max-width:280px;margin-bottom:20px;}
+.footer-socials{display:flex;gap:10px;}
+.footer-col h4{
+  font-family:var(--ff-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--lavender-dim);margin-bottom:16px;
+}
+.footer-col a{display:block;color:var(--lavender);font-size:.92rem;margin-bottom:12px;transition:color .25s;}
+.footer-col a:hover{color:var(--green);}
+.footer-bottom{
+  border-top:1px solid rgba(182,160,204,.12);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+}
+.footer-bottom p{color:var(--lavender-dim);font-size:.8rem;}
+.footer-disclaimer{
+  margin-top:18px;color:var(--lavender-dim);font-size:.76rem;line-height:1.7;max-width:900px;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:980px){
+  .nav-links{display:none;}
+  .nav-burger{display:flex;}
+  .nav-actions .nav-socials{display:none;}
+  .about-grid,.movement-grid,.tokenomics-grid{grid-template-columns:1fr;}
+  .about-visual{max-width:340px;margin:0 auto;}
+  .vision-grid{grid-template-columns:repeat(2,1fr);}
+  .values-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:680px){
+  .vision-grid{grid-template-columns:1fr;}
+  .phase-list{grid-template-columns:1fr;}
+  .collab-block{grid-template-columns:1fr;}
+  .principle-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;gap:30px;}
+  .hero-scroll{display:none;}
+  .ring-1,.ring-2{display:none;}
+}
+@media (max-width:480px){
+  .hero-ctas, .final-ctas{flex-direction:column;width:100%;}
+  .btn{width:100%;justify-content:center;}
+  .marquee-track span{font-size:.74rem;padding:0 16px;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- =================== NAV =================== -->
+<header class="nav">
+  <a href="#top" class="nav-logo">
+    <svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>
+    <span>SNIFFCAT</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#story">Story</a>
+    <a href="#values">Values</a>
+    <a href="#community">Community</a>
+    <a href="#tokenomics">Token</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-actions">
+    <div class="nav-socials">
+      <a class="nav-social" href="https://x.com/sniffcaty" target="_blank" rel="noopener" aria-label="X / Twitter">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H1.3l8.2-9.3L1 2h7l4.9 6.4L18.9 2Zm-2.4 18h2L7.6 4H5.5l11 16Z"/></svg>
+      </a>
+      <a class="nav-social" href="https://t.me/SNIFFENING" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.8 11.7c-1.1.45-1.1 1.1-.2 1.4l4.8 1.5 1.9 5.7c.2.6.4.85.85.85.35 0 .5-.15.7-.35l2.45-2.35 4.85 3.6c.9.5 1.5.25 1.75-.8l3.1-14.6c.35-1.4-.4-1.95-1.55-1.5ZM8.7 14.3l9-5.65c.45-.25.85-.1.5.2L10 15.55l-.3 3.05-1.3-4.3Z"/></svg>
+      </a>
+    </div>
+    <a href="#tokenomics" class="btn btn-primary btn-sm">Join The Pack</a>
+    <button class="nav-burger" id="burgerBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#story">Story</a>
+  <a href="#values">Values</a>
+  <a href="#community">Community</a>
+  <a href="#tokenomics">Token</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#faq">FAQ</a>
+  <div class="nav-socials">
+    <a class="nav-social" href="https://x.com/sniffcaty" target="_blank" rel="noopener" aria-label="X / Twitter">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H1.3l8.2-9.3L1 2h7l4.9 6.4L18.9 2Zm-2.4 18h2L7.6 4H5.5l11 16Z"/></svg>
+    </a>
+    <a class="nav-social" href="https://t.me/SNIFFENING" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.8 11.7c-1.1.45-1.1 1.1-.2 1.4l4.8 1.5 1.9 5.7c.2.6.4.85.85.85.35 0 .5-.15.7-.35l2.45-2.35 4.85 3.6c.9.5 1.5.25 1.75-.8l3.1-14.6c.35-1.4-.4-1.95-1.55-1.5ZM8.7 14.3l9-5.65c.45-.25.85-.1.5.2L10 15.55l-.3 3.05-1.3-4.3Z"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- cursor sniff trail -->
+<svg id="sniff-trail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+  <path d="M2 12c2-3 4-4 6-2s2 5 5 5 4-3 6-6"/>
+</svg>
+
+<!-- =================== HERO =================== -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <div class="halftone"></div>
+    <div class="glow glow-purple"></div>
+    <div class="glow glow-magenta"></div>
+    <div class="glow glow-green"></div>
+    <div class="ring-deco ring-1"></div>
+    <div class="ring-deco ring-2"></div>
+    <div id="pawField"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> SOLANA · COMMUNITY-FIRST MEMECOIN</div>
+    <h1>SNIFFCAT</h1>
+    <p class="hero-tagline">The cat that sniffs the timeline</p>
+    <p class="sub">A community-driven movement built on transparency, organic growth, and the belief that trust matters more than hype.</p>
+    <div class="hero-ctas">
+      <a href="https://t.me/SNIFFENING" target="_blank" rel="noopener" class="btn btn-primary">Join The Pack</a>
+      <a href="sniffcat_whitepaper.pdf" target="_blank" class="btn btn-ghost">Read Whitepaper</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><span>SCROLL</span><div class="chev"></div></div>
+</section>
+
+<!-- =================== MARQUEE =================== -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> SNIFF IT. SEND IT.</span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> COMMUNITIES OUTLAST HYPE</span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> NO SCRIPTS. NO FAKE HYPE.</span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> ORGANIC GROWTH ONLY</span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> STILL EARLY. STILL BUILDING.</span>
+    </span>
+    <span aria-hidden="true">
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> SNIFF IT. SEND IT.</span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> COMMUNITIES OUTLAST HYPE</span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> NO SCRIPTS. NO FAKE HYPE.</span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> ORGANIC GROWTH ONLY</span>
+      <span><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> STILL EARLY. STILL BUILDING.</span>
+    </span>
+  </div>
+</div>
+
+<!-- =================== STORY / ABOUT =================== -->
+<section class="section" id="story">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="eyebrow"><span class="num">01</span> · OUR STORY</div>
+        <h2 class="section-title">Built one sniff<br>at a time.</h2>
+        <p style="margin-top:22px;">SNIFFCAT was created with one goal: to build something people genuinely enjoy being part of. From day one, the focus has never been quick hype or unrealistic promises.</p>
+        <p>Instead, the project has grown through community engagement, memes, events, collaborations, and the dedication of believers who continue building together.</p>
+        <p class="pull">Every step forward has been achieved organically, one member at a time.</p>
+      </div>
+      <div class="about-visual reveal reveal-delay-2">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <svg class="center-paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== VISION =================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">02</span> · VISION</div>
+      <h2 class="section-title">Our vision is <span class="grad-text">simple.</span></h2>
+    </div>
+
+    <div class="vision-grid">
+      <div class="card vision-card reveal reveal-delay-1">
+        <span class="vnum">→</span>
+        <p>Build a strong and loyal community.</p>
+      </div>
+      <div class="card vision-card reveal reveal-delay-2">
+        <span class="vnum">→</span>
+        <p>Grow organically.</p>
+      </div>
+      <div class="card vision-card reveal reveal-delay-3">
+        <span class="vnum">→</span>
+        <p>Maintain transparency.</p>
+      </div>
+      <div class="card vision-card reveal reveal-delay-1">
+        <span class="vnum">→</span>
+        <p>Encourage creativity and participation.</p>
+      </div>
+      <div class="card vision-card reveal reveal-delay-2">
+        <span class="vnum">→</span>
+        <p>Focus on long-term development rather than short-term attention.</p>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <p class="q grad-text">"We believe that communities outlast hype."</p>
+      <p class="q-sub">That is the entire thesis. Everything else follows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =================== VALUES =================== -->
+<section class="section" id="values">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">03</span> · CORE VALUES</div>
+      <h2 class="section-title">What SNIFFCAT stands for.</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6l-8-3Z"/></svg>
+        </div>
+        <div><h3>Transparency</h3><p>We believe trust is earned through honesty and open communication.</p></div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><circle cx="17" cy="8" r="2.4"/><path d="M16 14.2c2.6.5 5 2.3 5 5.8"/></svg>
+        </div>
+        <div><h3>Community First</h3><p>SNIFFCAT belongs to everyone who believes in the movement.</p></div>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h12M6 22h12M8 2c0 5 8 5 8 10s-8 5-8 10M16 2c0 5-8 5-8 10s8 5 8 10"/></svg>
+        </div>
+        <div><h3>Long-Term Building</h3><p>Success is built over time, not overnight.</p></div>
+      </div>
+      <div class="value-card reveal reveal-delay-4">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 14.8 8.6 22 9.3l-5.4 4.7L18.2 21 12 17.2 5.8 21l1.6-7-5.4-4.7 7.2-.7Z"/></svg>
+        </div>
+        <div><h3>Authenticity</h3><p>No fake hype. No empty promises. Just building.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== MOVEMENT + NINE LIVES =================== -->
+<section class="section" id="community">
+  <div class="wrap">
+    <div class="movement-grid">
+      <div class="movement-text reveal">
+        <div class="eyebrow"><span class="num">04</span> · THE MOVEMENT</div>
+        <h2 class="section-title">More than<br>a ticker.</h2>
+        <p style="margin-top:22px;">SNIFFCAT is a collection of people who share ideas, support one another, and actively contribute to the growth of the community.</p>
+        <p>Every member matters. Every contribution matters. Together, we build.</p>
+      </div>
+      <div class="nine-card reveal reveal-delay-2">
+        <span class="bgnum">9</span>
+        <div class="tag">05 · Nine Lives Society</div>
+        <h3>An inner circle for the most dedicated.</h3>
+        <p>A small group of dedicated members who help shape the future of the project. Members gain early access to discussions, ideas, and upcoming initiatives before they're shared publicly.</p>
+        <p style="margin-top:14px;font-weight:700;color:var(--cream);">Participation, loyalty, and contribution are valued above everything else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== COMMUNITY ACTIVITIES + COLLAB =================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">06</span> · COMMUNITY ACTIVITIES</div>
+      <h2 class="section-title">Reasons to show up.</h2>
+      <p class="section-sub">Our goal is to reward participation and encourage members to actively contribute to the movement.</p>
+    </div>
+
+    <div class="activity-row reveal">
+      <div class="activity-chip"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> AMA Sessions</div>
+      <div class="activity-chip"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Community Events</div>
+      <div class="activity-chip"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Contests & Quests</div>
+      <div class="activity-chip"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Raids & Engagement</div>
+      <div class="activity-chip"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Collaborations</div>
+    </div>
+
+    <div class="collab-block reveal reveal-delay-2">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/></svg></div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;"><span class="num">07</span> · COLLABORATIONS</div>
+        <h3>Collaboration is stronger than competition.</h3>
+        <p>By working with like-minded communities, we aim to expand awareness, create valuable connections, and build meaningful relationships within the Web3 ecosystem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== TOKENOMICS =================== -->
+<section class="section" id="tokenomics">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">08</span> · TOKENOMICS</div>
+      <h2 class="section-title">Fair by default.</h2>
+      <p class="section-sub">SNIFFCAT follows a fair and transparent approach.</p>
+    </div>
+
+    <div class="tokenomics-grid">
+      <div class="reveal">
+        <div class="principle-grid">
+          <div class="principle-item"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> No hidden allocations</div>
+          <div class="principle-item"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Community-first philosophy</div>
+          <div class="principle-item"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Organic growth</div>
+          <div class="principle-item"><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Long-term vision</div>
+        </div>
+        <p class="tokenomics-note">If future decisions regarding allocations or development are made, they will always be communicated openly.</p>
+      </div>
+
+      <div class="terminal reveal reveal-delay-2">
+        <div class="terminal-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="tname">token_details.sh</span>
+        </div>
+        <div class="terminal-body">
+          <div class="ln"><span class="key">$</span> token: <span class="val">SNIFFCAT</span></div>
+          <div class="ln"><span class="key">$</span> ticker: <span class="val">$SNIFF</span></div>
+          <div class="ln"><span class="key">$</span> chain: <span class="val">Solana</span></div>
+          <div class="ln"><span class="key">$</span> contract: <span class="muted">verify only via official channels</span></div>
+          <div class="ln"><span class="key">$</span> status: <span class="val">still early. still building.</span><span class="cursor-blink"></span></div>
+        </div>
+        <div style="padding:0 24px 24px;">
+          <div class="terminal-links">
+            <a href="https://x.com/sniffcaty" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Verify on X</a>
+            <a href="https://t.me/SNIFFENING" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Verify on Telegram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== MARKETING =================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin:0 auto 50px;text-align:center;">
+      <div class="eyebrow" style="justify-content:center;"><span class="num">09</span> · MARKETING PHILOSOPHY</div>
+    </div>
+    <p class="marketing-statement reveal">
+      Anyone can buy attention.<br><span class="l2">Very few can build trust.</span>
+    </p>
+    <div class="priority-row reveal reveal-delay-1">
+      <span class="priority-chip">Community growth</span>
+      <span class="priority-chip">Collaborations</span>
+      <span class="priority-chip">Organic exposure</span>
+      <span class="priority-chip">Events & AMAs</span>
+      <span class="priority-chip">Long-term relationships</span>
+    </div>
+    <p class="marketing-close reveal reveal-delay-2">
+      Influencers may create <span class="grad-text">visibility.</span><br>
+      Communities create <span class="grad-text">momentum.</span>
+    </p>
+  </div>
+</section>
+
+<!-- =================== ROADMAP =================== -->
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="num">10</span> · ROADMAP</div>
+      <h2 class="section-title">The trail so far —<br>and what's next.</h2>
+    </div>
+
+    <div class="roadmap-track">
+      <div class="phase reveal">
+        <div class="phase-node">01</div>
+        <div class="paw-trail">
+          <svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>
+          <svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>
+        </div>
+        <div class="card phase-card">
+          <div class="ph-label">Phase 01</div>
+          <h3>Foundation</h3>
+          <ul class="phase-list">
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Project launch</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Community formation</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Establishing identity</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Building trust</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="phase-node">02</div>
+        <div class="paw-trail">
+          <svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>
+          <svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>
+        </div>
+        <div class="card phase-card">
+          <div class="ph-label">Phase 02</div>
+          <h3>Expansion</h3>
+          <ul class="phase-list">
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Community events</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Collaborations</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> AMAs</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Growth initiatives</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="phase-node">03</div>
+        <div class="card phase-card">
+          <div class="ph-label">Phase 03</div>
+          <h3>Ecosystem Growth</h3>
+          <ul class="phase-list">
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Expanded partnerships</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Utility exploration</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Spaces and live events</li>
+            <li><svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg> Continued development</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FINAL WORDS =================== -->
+<section class="section final-section">
+  <div class="glow-bg"></div>
+  <div class="wrap final-inner reveal">
+    <p class="final-headline">SNIFFCAT is still early.<br><span class="dim">But every movement starts somewhere.</span></p>
+    <p class="final-body">This project is being built by real people, real conversations, and a shared belief that community matters.</p>
+    <div class="final-triplet">
+      <p>No scripts.</p>
+      <p>No fake hype.</p>
+      <p>Just builders, believers, and a movement that continues to grow.</p>
+    </div>
+    <p class="final-stamp grad-text">Still early. Still building. 🐾💜</p>
+    <div class="final-ctas">
+      <a href="https://t.me/SNIFFENING" target="_blank" rel="noopener" class="btn btn-primary">Join The Pack</a>
+      <a href="https://x.com/sniffcaty" target="_blank" rel="noopener" class="btn btn-ghost">Follow on X</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FAQ =================== -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="section-title">Questions, sniffed out.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q"><span>What is SNIFFCAT?</span><span class="ic">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">SNIFFCAT ($SNIFF) is a community-driven movement built on transparency, organic growth, and the belief that trust matters more than hype — a project where real people, real conversations, and genuine relationships are at the center of everything.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What chain is $SNIFF on?</span><span class="ic">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">$SNIFF lives on Solana.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Is there an official contract address?</span><span class="ic">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Always verify official links before transacting. Confirm any contract address only through our official X and Telegram — never trust a CA shared elsewhere.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What is the Nine Lives Society?</span><span class="ic">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">A small group of dedicated members who help shape the future of the project, with early access to discussions and upcoming initiatives before they're shared publicly.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>How do I join the community?</span><span class="ic">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Join the conversation on Telegram and follow along on X — links are in the navigation and footer.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Is this financial advice?</span><span class="ic">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">No. $SNIFF is a speculative memecoin. Nothing here is financial, legal, or investment advice, and participation involves substantial risk, including possible loss of all funds.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <svg class="paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>
+          <span>SNIFFCAT</span>
+        </div>
+        <p class="tag">A community-driven movement. One sniff at a time.</p>
+        <div class="footer-socials">
+          <a class="nav-social" href="https://x.com/sniffcaty" target="_blank" rel="noopener" aria-label="X / Twitter">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H1.3l8.2-9.3L1 2h7l4.9 6.4L18.9 2Zm-2.4 18h2L7.6 4H5.5l11 16Z"/></svg>
+          </a>
+          <a class="nav-social" href="https://t.me/SNIFFENING" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.8 11.7c-1.1.45-1.1 1.1-.2 1.4l4.8 1.5 1.9 5.7c.2.6.4.85.85.85.35 0 .5-.15.7-.35l2.45-2.35 4.85 3.6c.9.5 1.5.25 1.75-.8l3.1-14.6c.35-1.4-.4-1.95-1.55-1.5ZM8.7 14.3l9-5.65c.45-.25.85-.1.5.2L10 15.55l-.3 3.05-1.3-4.3Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#story">Our Story</a>
+        <a href="#values">Core Values</a>
+        <a href="#community">Community</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="sniffcat_whitepaper.pdf" target="_blank">Whitepaper</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://x.com/sniffcaty" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://t.me/SNIFFENING" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SNIFFCAT. Sniff it. Send it. 🐾</p>
+      <p>Speculative memecoin · Not financial advice</p>
+    </div>
+    <p class="footer-disclaimer">This site is provided for informational and community purposes only. It is not an offer to sell securities, a solicitation to purchase securities, investment advice, legal advice, tax advice, or a promise of future value. $SNIFF is a memecoin — a high-risk speculative digital asset with no intrinsic guarantee of price appreciation, yield, income, or profit. The brand, roadmap, and community plans described here may change over time. Always verify official links before transacting and make independent decisions.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Mobile nav ---------- */
+  var burger = document.getElementById('burgerBtn');
+  var navMobile = document.getElementById('navMobile');
+  if(burger){
+    burger.addEventListener('click', function(){
+      navMobile.classList.toggle('open');
+    });
+    navMobile.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ navMobile.classList.remove('open'); });
+    });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){ o.classList.remove('open'); });
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  /* ---------- Cursor sniff trail (hero only, fine pointer, motion ok) ---------- */
+  var canSniff = window.matchMedia('(pointer:fine)').matches && !reduceMotion;
+  var trail = document.getElementById('sniff-trail');
+  var hero = document.querySelector('.hero');
+  if(canSniff && trail && hero){
+    var tx=0, ty=0, mx=0, my=0;
+    var active=false;
+    hero.addEventListener('mousemove', function(e){
+      mx = e.clientX; my = e.clientY;
+      if(!active){ active=true; trail.classList.add('active'); }
+    });
+    hero.addEventListener('mouseleave', function(){ active=false; trail.classList.remove('active'); });
+    function raf(){
+      tx += (mx - tx) * 0.14;
+      ty += (my - ty) * 0.14;
+      trail.style.transform = 'translate(' + (tx - 13) + 'px,' + (ty - 13) + 'px) rotate(' + ((mx-tx)*1.2) + 'deg)';
+      requestAnimationFrame(raf);
+    }
+    raf();
+  }
+
+  /* ---------- Ambient floating paws in hero ---------- */
+  var pawField = document.getElementById('pawField');
+  if(pawField && !reduceMotion){
+    var pawSVG = '<svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>';
+    var count = window.innerWidth < 700 ? 7 : 14;
+    for(var i=0;i<count;i++){
+      var p = document.createElement('div');
+      p.className = 'float-paw';
+      p.innerHTML = pawSVG;
+      var size = 12 + Math.random()*16;
+      p.style.width = size+'px';
+      p.style.height = size+'px';
+      p.style.left = (Math.random()*100)+'%';
+      p.style.bottom = (-20 - Math.random()*40)+'px';
+      p.style.animationDuration = (10 + Math.random()*10)+'s';
+      p.style.animationDelay = (Math.random()*12)+'s';
+      pawField.appendChild(p);
+    }
+  }
+
+  /* ---------- Nav background intensify on scroll ---------- */
+  var navEl = document.querySelector('.nav');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 40){
+      navEl.style.background = 'rgba(11,6,20,.82)';
+    } else {
+      navEl.style.background = 'rgba(11,6,20,.55)';
+    }
+  }, {passive:true});
+
+})();
+</script>
+
+</body>
+</html>
