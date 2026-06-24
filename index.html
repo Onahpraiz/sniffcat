@@ -371,7 +371,19 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .about-visual .ring{position:absolute;border:1px solid rgba(255,63,164,.25);border-radius:50%;}
 .about-visual .ring.r1{width:60%;height:60%;}
 .about-visual .ring.r2{width:80%;height:80%;border-color:rgba(124,250,99,.18);}
-.about-visual .center-paw{width:34%;color:var(--purple-soft);filter:drop-shadow(0 0 30px rgba(139,47,224,.6));animation:spinSlow 18s linear infinite;}
+.about-visual .center-paw{
+  width:72%;
+  max-width:520px;
+  height:auto;
+  border-radius:50%;
+  object-fit:cover;
+  z-index:2;
+  border:6px solid rgba(255,255,255,0.06);
+  box-shadow:0 18px 50px rgba(10,6,30,.6), 0 0 40px rgba(139,47,224,.28);
+  filter:drop-shadow(0 0 36px rgba(139,47,224,.65)) contrast(1.06) saturate(1.08);
+  animation:spinSlow 18s linear infinite;
+  transform-origin:center center;
+}
 @keyframes spinSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
 
 /* ============================================================
@@ -771,7 +783,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="about-visual reveal reveal-delay-2">
         <div class="ring r1"></div>
         <div class="ring r2"></div>
-        <svg class="center-paw" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 8.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm5 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.5 2a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM12 11c3 0 6.5 2.2 6.5 5.2 0 2-1.7 3.3-3.7 2.8-1-.25-1.8-.9-2.8-.9s-1.8.65-2.8.9c-2 .5-3.7-.8-3.7-2.8C5.5 13.2 9 11 12 11Z"/></svg>
+        <img src="sniffcat.jpeg" alt="Sniffcat" class="center-paw" />
       </div>
     </div>
   </div>
