@@ -503,9 +503,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .terminal-bar .dot:nth-child(3){background:#28c840;}
 .terminal-bar .tname{margin-left:10px;font-family:var(--ff-mono);font-size:.74rem;color:var(--lavender-dim);}
 .terminal-body{padding:26px 24px;font-family:var(--ff-mono);font-size:.92rem;line-height:2;}
-.terminal-body .ln{color:var(--lavender);}
+.terminal-body .ln{color:var(--lavender);overflow-wrap:anywhere;}
 .terminal-body .key{color:var(--green);}
-.terminal-body .val{color:var(--cream);}
+.terminal-body .val{color:var(--cream);word-break:break-all;}
 .terminal-body .muted{color:var(--lavender-dim);}
 .cursor-blink{display:inline-block;width:8px;height:1.1em;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite;}
 @keyframes blink{50%{opacity:0;}}
